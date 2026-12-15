@@ -13,6 +13,8 @@ strict: true
 engine:
   id: copilot
   copilot-sdk: true
+model: gpt-6-luna
+model-routing: false
 network:
   allowed:
     - defaults
@@ -22,7 +24,7 @@ network:
     - awesome-copilot.github.com
 tools:
   edit: true
-  web-fetch: {}
+  bash: [curl]
   github:
     mode: gh-proxy
     toolsets: [pull_requests]
@@ -38,9 +40,16 @@ safe-outputs:
 # Update GitHub Info
 
 Read `notes/mona-notes.md` and the current `site/content/github-info.md`. Fetch
-`https://github.blog/latest/`, `https://github.blog/changelog/`, and
-`https://awesome-copilot.github.com/workflows/` for recent official updates
-and useful Copilot workflows.
+each source using allowlisted `curl` commands. For example:
+
+```bash
+curl --fail --silent --show-error --location --allow-url github.blog \
+  https://github.blog/latest/
+curl --fail --silent --show-error --location --allow-url github.blog \
+  https://github.blog/changelog/
+curl --fail --silent --show-error --location --allow-url awesome-copilot.github.com \
+  https://awesome-copilot.github.com/workflows/
+```
 
 Choose only information that is current, verified from those sources, and
 practically useful to developers. Keep summaries short, preserve useful existing
